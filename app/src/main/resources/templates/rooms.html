@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Salas disponíveis | Hotel Aurora</title>
+  <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+  <header class="masthead"><a class="wordmark" href="/">AURORA <span>HOTEL & COWORKING</span></a><nav><a href="/#salas">Nossos espaços</a><a href="/">Alterar busca</a></nav></header>
+  <main class="results-page">
+    <a class="back-link" href="/">← Voltar para a busca</a>
+    <div class="results-heading">
+      <div><p class="eyebrow">ESPAÇOS DISPONÍVEIS</p><h1>Veja o que combina com seu encontro.</h1></div>
+      <p th:text="${requestedDateLabel} + ' · ' + ${bookingForm.startsAt} + '–' + ${bookingForm.endsAt} + ' · ' + ${hotelZone}">Data e horário</p>
+    </div>
+    <div class="notice error" th:if="${formError}" th:text="${formError}"></div>
+    <div class="result-meta"><span th:text="${bookingForm.attendees} + ' pessoas'">4 pessoas</span><span th:text="${bookingForm.whiteboards} + ' quadros'">0 quadros</span><span th:if="${bookingForm.food}">Comida / catering</span><span th:if="${bookingForm.sunglasses}">Uso de óculos escuros</span><span>Projetor embutido em todas</span></div>
+    <section class="room-list">
+      <article class="room-card" th:each="offer : ${offers}" th:classappend="${!offer.bookable} ? ' unavailable' : ''">
+        <div class="room-number" th:text="${offer.room.floor == 0 ? 'T' : offer.room.floor}">T</div>
+        <div class="room-main">
+          <div class="room-title-line"><h2 th:text="${offer.room.name}">Araucária</h2><span class="badge" th:if="${offer.recommended}">BOA COMBINAÇÃO</span><span class="status-pill" th:if="${!offer.bookable}">NÃO COMPATÍVEL</span></div>
+          <p class="room-description" th:text="${offer.room.description}">Descrição da sala</p>
+          <div class="room-facts"><span th:text="${offer.room.capacity} + ' lugares'">8 lugares</span><span>Projetor embutido</span><span th:text="${offer.room.foodAllowed ? 'Comida permitida' : 'Sem comida'}">Comida permitida</span><span th:text="${offer.room.sunglassesAllowed ? 'Óculos escuros permitidos' : 'Sem óculos escuros'}">Óculos escuros permitidos</span></div>
+          <ul class="offer-notes"><li th:each="note : ${offer.notes}" th:text="${note}">Motivo</li></ul>
+          <form class="reserve-form" th:if="${offer.bookable}" method="post" action="/reservations">
+            <input type="hidden" name="roomId" th:value="${offer.room.id}">
+            <input type="hidden" name="date" th:value="${bookingForm.date}">
+            <input type="hidden" name="startsAt" th:value="${bookingForm.startsAt}">
+            <input type="hidden" name="endsAt" th:value="${bookingForm.endsAt}">
+            <input type="hidden" name="attendees" th:value="${bookingForm.attendees}">
+            <input type="hidden" name="whiteboards" th:value="${bookingForm.whiteboards}">
+            <input type="hidden" name="food" th:value="${bookingForm.food}">
+            <input type="hidden" name="sunglasses" th:value="${bookingForm.sunglasses}">
+            <label class="field">Empresa<input type="text" name="companyName" autocomplete="organization" required></label>
+            <label class="field">Seu nome<input type="text" name="representativeName" autocomplete="name" required></label>
+            <label class="field">E-mail<input type="email" name="representativeEmail" autocomplete="email" required></label>
+            <button class="button button-dark" type="submit">Reservar esta sala <span>↗</span></button>
+          </form>
+          <p class="unavailable-reason" th:if="${!offer.bookable}" th:text="${#strings.listJoin(offer.notes, ' ')}">Motivo da indisponibilidade.</p>
+        </div>
+      </article>
+      <p class="empty-state" th:if="${#lists.isEmpty(offers)}">Nenhuma sala cadastrada.</p>
+    </section>
+    <p class="timezone-note">Horários no fuso do hotel: <strong th:text="${hotelZone}">America/Sao_Paulo</strong>. Cada reserva bloqueia a sala durante o encontro e mais <span th:text="${cleanupMinutes}">30</span> minutos para limpeza.</p>
+  </main>
+  <footer><span>AURORA</span><span>Um hotel para trabalhar, encontrar e descansar.</span><span>© HOTEL AURORA</span></footer>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hotel Aurora | Coworking</title>
+  <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+  <header class="masthead">
+    <a class="wordmark" href="/">AURORA <span>HOTEL & COWORKING</span></a>
+    <nav><a href="#salas">Nossos espaços</a><a href="#reservar">Coworking</a><a href="#hotel">Hospedagem</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">TRABALHO COM OUTRA PERSPECTIVA</p>
+        <h1>Um lugar para as boas ideias <em>acontecerem.</em></h1>
+        <p>Salas flexíveis, café passado na hora e um respiro entre uma reunião e outra. No coração da cidade.</p>
+        <a class="text-link" href="#reservar">Conheça nossos espaços <span>↘</span></a>
+      </div>
+      <div class="hero-image" role="img" aria-label="Sala de reunião iluminada com uma mesa de madeira">
+        <div class="image-caption">HOTEL AURORA · TÉRREO</div>
+      </div>
+    </section>
+
+    <section class="booking-panel" id="reservar">
+      <div class="section-heading">
+        <div><p class="eyebrow">COWORKING</p><h2>Encontre sua sala</h2></div>
+        <p>Todos os horários no fuso do hotel<br><strong th:text="${hotelZone}">America/Sao_Paulo</strong></p>
+      </div>
+      <form class="search-form" method="post" action="/rooms" th:object="${bookingForm}">
+        <label class="field field-date">Data da reunião
+          <input id="booking-day" type="date" th:field="*{date}" th:attr="min=${earliestDate}" required>
+        </label>
+        <label class="field">Começa às
+          <select id="time-start" th:field="*{startsAt}" required>
+            <option th:each="time : ${startTimes}" th:value="${time}"
+                    th:text="${#temporals.format(time, 'HH:mm')}">08:00</option>
+          </select>
+        </label>
+        <label class="field">Termina às
+          <select id="time-end" th:field="*{endsAt}" required>
+            <option th:each="time : ${endTimes}" th:value="${time}"
+                    th:text="${#temporals.format(time, 'HH:mm')}">08:30</option>
+          </select>
+        </label>
+        <label class="field">Pessoas
+          <input id="attendee-count" type="number" min="1" th:attr="max=${maximumCapacity}" th:field="*{attendees}" required>
+        </label>
+        <label class="field">Quadros
+          <select id="board-count" th:field="*{whiteboards}">
+            <option th:each="quantity : ${whiteboardOptions}" th:value="${quantity}"
+                    th:text="${quantity == 0 ? 'Nenhum' : quantity + (quantity == 1 ? ' quadro' : ' quadros')}">Nenhum</option>
+          </select>
+        </label>
+        <label class="check-field"><input id="catering-needed" type="checkbox" th:field="*{food}"> Vamos levar comida</label>
+        <label class="check-field"><input id="sunglasses-needed" type="checkbox" th:field="*{sunglasses}"> Vamos usar óculos escuros</label>
+        <button class="button button-dark" type="submit">Procurar uma sala <span>↗</span></button>
+      </form>
+      <p class="booking-note">Reservas com <span th:text="${bookingLeadDays}">7</span> dias de antecedência. Toda reserva inclui <span th:text="${cleaningMinutes}">30</span> minutos para limpeza e preparação.</p>
+    </section>
+
+    <section class="room-intro" id="salas">
+      <p class="eyebrow">ESPAÇOS QUE SE ADAPTAM</p>
+      <h2>Do papo rápido ao kickoff que ocupa o dia.</h2>
+      <p>Salas modulares, projetor embutido e uma equipe que prepara tudo para sua reunião. Precisa de quadro? A gente leva.</p>
+    </section>
+    <section class="stay-banner" id="hotel">
+      <div><p class="eyebrow">FICA MAIS UM POUCO</p><h2>Reunião boa não precisa acabar na volta pra casa.</h2></div>
+      <span>Hospedagem em breve <span aria-hidden="true">↗</span></span>
+    </section>
+  </main>
+  <footer><span>AURORA</span><span>Um hotel para trabalhar, encontrar e descansar.</span><span>© HOTEL AURORA</span></footer>
+</body>
+</html>

@@ -1,0 +1,54 @@
+spring:
+  application:
+    name: hotel-aurora-booking
+  profiles:
+    default: preview
+  jpa:
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  thymeleaf:
+    cache: false
+
+server:
+  address: 127.0.0.1
+  port: 8080
+
+hotel:
+  time-zone: America/Sao_Paulo
+  opening-time: "08:00"
+  closing-time: "18:00"
+  booking-lead-days: 7
+  cleaning-minutes: 30
+  whiteboard-inventory: 3
+  booking-slot-minutes: 30
+  default-attendees: 4
+  recommended-room-count: 2
+  rooms:
+    catalog:
+      - name: Pinhão
+        floor: 0
+        capacity: 4
+        food-allowed: true
+        sunglasses-allowed: true
+        description: Uma sala compacta para conversas rápidas e reuniões de equipe.
+      - name: Araucária
+        floor: 0
+        capacity: 8
+        food-allowed: true
+        sunglasses-allowed: true
+        description: Luz natural, mesa modular e espaço para reuniões de projeto.
+      - name: Ipê
+        floor: 0
+        capacity: 12
+        food-allowed: false
+        sunglasses-allowed: false
+        description: Sala silenciosa para workshops e apresentações sem serviço de comida.
+      - name: Cedro
+        floor: 0
+        capacity: 20
+        food-allowed: true
+        sunglasses-allowed: true
+        description: Ambiente amplo para kickoffs, treinamentos e encontros de equipe.

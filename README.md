@@ -66,4 +66,3 @@ Veja [docs/arquitetura.md](docs/arquitetura.md) para acompanhar o caminho de uma
 ## Testes E2E
 
 A suíte Playwright está no projeto [qa-playwright/](qa-playwright/). Execute `npm ci` uma vez nessa pasta. Inicie a aplicação com `.\run-preview.ps1` e, em outro terminal, rode `.\run-qa.ps1` na raiz do repositório. O script instala o Chromium quando necessário.
-

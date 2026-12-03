@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reserva confirmada | Hotel Aurora</title><link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+  <header class="masthead"><a class="wordmark" href="/">AURORA <span>HOTEL & COWORKING</span></a></header>
+  <main class="confirmation-page">
+    <p class="eyebrow">TUDO PRONTO</p>
+    <h1>Reserva confirmada.</h1>
+    <p class="confirmation-lede">Nossa equipe vai preparar a sala para vocês. Os detalhes estão aqui:</p>
+    <dl class="receipt">
+      <div><dt>Reserva</dt><dd th:text="${'#' + reservation.id}">#104</dd></div>
+      <div><dt>Sala</dt><dd th:text="${reservation.room.name}">Araucária</dd></div>
+      <div><dt>Empresa</dt><dd th:text="${reservation.company.name}">Empresa</dd></div>
+      <div><dt>Responsável</dt><dd th:text="${reservation.representativeName} + ' · ' + ${reservation.representativeEmail}">Nome · email</dd></div>
+      <div><dt>Quando</dt><dd th:text="${reservationDateLabel} + ' · ' + ${reservation.startsAt} + '–' + ${reservation.endsAt} + ' (' + ${hotelZone} + ')'">Data · horário</dd></div>
+      <div><dt>Preparação</dt><dd th:text="${reservation.attendees} + ' pessoas · ' + ${reservation.whiteboardsRequested} + ' quadros'">4 pessoas · 1 quadro</dd></div>
+    </dl>
+    <a class="button button-dark" href="/">Voltar ao hotel <span>↗</span></a>
+  </main>
+  <footer><span>AURORA</span><span>Um hotel para trabalhar, encontrar e descansar.</span><span>© HOTEL AURORA</span></footer>
+</body>
+</html>

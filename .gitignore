@@ -1,0 +1,17 @@
+**/target/
+**/node_modules/
+**/playwright-report/
+**/test-results/
+**/blob-report/
+/.toolchain/
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+/.idea/
+/.vscode/
+*.iml
+.DS_Store
+Thumbs.db
